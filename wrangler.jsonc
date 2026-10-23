@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "account_id": "52cb9fba9a2b61391e4a02940eaf52f5",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "luchtithvichea.com", "custom_domain": true },
+    { "pattern": "www.luchtithvichea.com", "custom_domain": true }
+  ]
+}

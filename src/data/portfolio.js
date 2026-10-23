@@ -1,40 +1,34 @@
 export const navigationLinks = [
+  { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
 ]
 
 export const profile = {
   name: 'Luch Tithvichea',
-  role: 'Web, Backend, and Mobile Projects',
+  firstName: 'Tithvichea',
+  role: 'Full stack developer',
   location: 'Phnom Penh, Cambodia',
+  email: 'luchvichea43@gmail.com',
+  headline: 'I design and build web, mobile, and game projects, from Figma to working code.',
   summary:
-    'I build clear, user-focused digital experiences across frontend, backend, and mobile projects. My work combines practical implementation, thoughtful interface design, and strong collaboration.',
-  tagline:
-    'A modern portfolio that presents my work, skills, and technical range with clarity and stronger visual contrast.',
-  availability:
-    'Open to internships, freelance projects, and growth-focused software opportunities.',
+    'Computer Science student at CADT. I build clear, user-focused products across frontend, backend, and mobile, and I enjoy the whole path from wireframe to shipped feature.',
+  availability: 'Open to internships, freelance projects, and junior software roles.',
   cvHref: '/Luch_Tithvichea-CV.pdf',
+  githubHref: 'https://github.com/Vichea-collab',
 }
 
-export const metrics = [
-  { value: '6+', label: 'Academic projects shipped' },
-  { value: 'MERN', label: 'Web stack experience' },
-  { value: '3', label: 'Languages spoken' },
-]
-
-export const focusAreas = [
-  'Responsive React interfaces',
-  'Node.js and Express backend work',
-  'Maintainable UI architecture',
-  'Team-based project delivery',
+export const quickFacts = [
+  { value: '6+', label: 'projects built' },
+  { value: 'MERN', label: 'web stack' },
+  { value: '3', label: 'languages spoken' },
 ]
 
 export const workingPrinciples = [
-  'Design interfaces that stay clear on both desktop and mobile.',
-  'Keep content, sections, and styling separated for easier updates.',
-  'Build features with practical scope and reliable implementation.',
+  'Interfaces that stay clear on both desktop and mobile.',
+  'Code and content kept separate so products are easy to update.',
+  'Features scoped to what users need, built to work reliably.',
 ]
 
 export const contactItems = [
@@ -44,29 +38,33 @@ export const contactItems = [
     href: 'mailto:luchvichea43@gmail.com',
   },
   {
-    label: 'Phone',
-    value: '+855 99 50 57 52',
-    href: 'tel:+85599505752',
-  },
-  {
     label: 'Telegram',
     value: '@Tithvichea',
     href: 'https://t.me/Tithvichea',
     external: true,
   },
   {
-    label: 'Location',
-    value: 'Sangkat Tuek Lak 2, Toul Kork, Phnom Penh',
-    href: 'https://maps.google.com/?q=Sangkat+Tuek+Lak+2+Toul+Kork+Phnom+Penh',
+    label: 'Phone',
+    value: '+855 99 50 57 52',
+    href: 'tel:+85599505752',
+  },
+  {
+    label: 'GitHub',
+    value: 'Vichea-collab',
+    href: 'https://github.com/Vichea-collab',
     external: true,
   },
 ]
 
+export const projectKinds = ['All', 'Web', 'Mobile', 'Game', 'Java']
+
 export const projects = [
   {
-    date: 'Oct 2025 - Present',
+    date: 'Oct 2025 – Present',
     title: 'Sevakam',
-    subtitle: 'Service Finder & Provider Mobile App',
+    subtitle: 'Service finder and provider mobile app',
+    kind: 'Mobile',
+    tools: ['Figma', 'Mobile', 'Team project'],
     repoUrl: 'https://github.com/Vichea-collab/SEVAKAM',
     details: [
       'Designed wireframes and high-fidelity UI flows in Figma.',
@@ -75,9 +73,11 @@ export const projects = [
     ],
   },
   {
-    date: 'Dec 2025 - Jan 2026',
+    date: 'Dec 2025 – Jan 2026',
     title: 'FlipMatch',
-    subtitle: 'Memory Game Mobile App',
+    subtitle: 'Memory game mobile app',
+    kind: 'Mobile',
+    tools: ['Mobile', 'Offline', 'Game logic'],
     repoUrl: 'https://github.com/Vichea-collab/FlipMatch_Memory_Game',
     details: [
       'Developed an offline mobile game with interactive UI.',
@@ -85,9 +85,11 @@ export const projects = [
     ],
   },
   {
-    date: 'Nov 2025 - Dec 2025',
+    date: 'Nov 2025 – Dec 2025',
     title: 'Midnight Survival',
-    subtitle: '3D Unity Game',
+    subtitle: '3D survival game',
+    kind: 'Game',
+    tools: ['Unity', '3D'],
     repoUrl: 'https://github.com/Vichea-collab/Midnight_Survival',
     details: [
       'Built a 3D survival game using Unity.',
@@ -96,9 +98,11 @@ export const projects = [
     ],
   },
   {
-    date: 'Jul 2025 - Aug 2025',
+    date: 'Jul 2025 – Aug 2025',
     title: 'QuickEats',
-    subtitle: 'Food Delivery Web App',
+    subtitle: 'Food delivery web app',
+    kind: 'Web',
+    tools: ['MongoDB', 'Express', 'React', 'Node.js'],
     repoUrl: 'https://github.com/Vichea-collab/Food-Delivery-FullStack',
     details: [
       'Built a MERN application using MongoDB, Express, React, and Node.js.',
@@ -107,9 +111,11 @@ export const projects = [
     ],
   },
   {
-    date: 'Mar 2025 - Apr 2025',
+    date: 'Mar 2025 – Apr 2025',
     title: 'Fast Food',
-    subtitle: 'React Frontend Web App',
+    subtitle: 'React frontend web app',
+    kind: 'Web',
+    tools: ['React', 'Responsive UI'],
     repoUrl: 'https://github.com/Vichea-collab/Fast-Food-ReactJS',
     details: [
       'Developed responsive web pages using React.',
@@ -118,9 +124,11 @@ export const projects = [
     ],
   },
   {
-    date: 'Jan 2025 - Mar 2025',
+    date: 'Jan 2025 – Mar 2025',
     title: 'School Management System',
-    subtitle: 'Java School Project',
+    subtitle: 'Java school project',
+    kind: 'Java',
+    tools: ['Java', 'OOP', 'CRUD'],
     repoUrl: 'https://github.com/fjnkhewgkfncsd/Project_java',
     details: [
       'Created admin and user roles.',
@@ -140,33 +148,35 @@ export const skillGroups = [
     items: ['Node.js', 'Express', 'Java', 'REST API integration'],
   },
   {
-    title: 'Mobile & Tools',
+    title: 'Mobile and tools',
     items: ['Flutter', 'Figma', 'Git', 'GitHub'],
   },
   {
-    title: 'Database & Delivery',
-    items: ['MySQL', 'MongoDB', 'Teamwork', 'Problem-solving'],
+    title: 'Databases',
+    items: ['MySQL', 'MongoDB'],
   },
 ]
+
+export const strengths = ['Teamwork', 'Problem-solving', 'Communication', 'Adaptability', 'Time management']
 
 export const timeline = [
   {
-    date: '2024 - Present',
-    title: "Bachelor's Degree of Computer Science",
+    date: '2024 – Present',
+    title: "Bachelor's degree in Computer Science",
     meta: 'Cambodia Academy of Digital Technology (CADT)',
-    description: 'Specialized in software engineering and practical product development.',
+    description: 'Specializing in software engineering and practical product development.',
   },
   {
     date: 'Mar 2024',
-    title: 'Customer Educator Volunteer',
+    title: 'Customer educator volunteer',
     meta: 'Digital Government Forum (DGF)',
     description:
-      'Introduced Verify.gov.kh, guided visitors, and supported public engagement around digital identity.',
+      'Introduced Verify.gov.kh, guided visitors, and supported public engagement around digital identity. Received a certificate of volunteering in Apr 2024.',
   },
 ]
 
-export const achievements = [
-  'Digital Government Forum certificate of volunteering, Apr 2024',
-  'Khmer (native), English (intermediate), Chinese (intermediate)',
-  'Strong communication, adaptability, and time management',
+export const languages = [
+  { name: 'Khmer', level: 'Native' },
+  { name: 'English', level: 'Intermediate' },
+  { name: 'Chinese', level: 'Intermediate' },
 ]

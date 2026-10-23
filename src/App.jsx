@@ -1,15 +1,15 @@
 import { useActiveSection } from './hooks/useActiveSection'
-import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 import SiteHeader from './components/SiteHeader'
 import {
-  achievements,
   contactItems,
-  focusAreas,
-  metrics,
+  languages,
   navigationLinks,
   profile,
+  projectKinds,
   projects,
+  quickFacts,
   skillGroups,
+  strengths,
   timeline,
   workingPrinciples,
 } from './data/portfolio'
@@ -23,40 +23,32 @@ import './App.css'
 function App() {
   const activeHref = useActiveSection(navigationLinks)
 
-  useRevealOnScroll()
-
   return (
-    <div className="app-shell">
-      <div className="background-orb background-orb-left" aria-hidden="true" />
-      <div className="background-orb background-orb-right" aria-hidden="true" />
+    <>
+      <a className="skip-link" href="#work">
+        Skip to content
+      </a>
 
       <SiteHeader
         activeHref={activeHref}
-        name={profile.name}
-        role={profile.role}
+        email={profile.email}
         links={navigationLinks}
+        name={profile.name}
       />
 
-      <main className="page-layout">
-        <HeroSection
-          profile={profile}
-          metrics={metrics}
-          focusAreas={focusAreas}
-        />
+      <main>
+        <HeroSection profile={profile} quickFacts={quickFacts} />
+        <ProjectsSection projects={projects} kinds={projectKinds} />
         <AboutSection
           profile={profile}
-          contactItems={contactItems}
           workingPrinciples={workingPrinciples}
-        />
-        <ProjectsSection projects={projects} />
-        <SkillsSection
-          skillGroups={skillGroups}
           timeline={timeline}
-          achievements={achievements}
+          languages={languages}
         />
+        <SkillsSection skillGroups={skillGroups} strengths={strengths} />
         <ContactSection profile={profile} contactItems={contactItems} />
       </main>
-    </div>
+    </>
   )
 }
 

@@ -1,60 +1,64 @@
-import SectionTitle from '../components/SectionTitle'
+import profileImage from '../assets/pic.png'
+import SectionHeading from '../components/SectionHeading'
 
-function AboutSection({ profile, contactItems, workingPrinciples }) {
+function AboutSection({ profile, workingPrinciples, timeline, languages }) {
   return (
-    <section className="section-band section-band-light" id="about">
-      <div className="section-container split-grid about-grid">
-        <article className="section-surface content-card" data-reveal="fade-up">
-          <SectionTitle
-            eyebrow="About"
-            title="A portfolio that reflects versatility across different kinds of software work."
-            description={profile.tagline}
-          />
+    <section className="section section-raised" id="about" aria-labelledby="about-title">
+      <div className="container about-grid">
+        <figure className="portrait">
+          <div className="portrait-halo" aria-hidden="true" />
+          <img src={profileImage} alt={`Portrait of ${profile.name}`} width="280" height="552" />
+          <figcaption>
+            {profile.name}, {profile.location}
+          </figcaption>
+        </figure>
 
-          <div className="content-stack">
-            <p>
-              I enjoy working across different parts of product development,
-              from interface design and frontend implementation to backend logic
-              and mobile experiences. I focus on building solutions that are
-              clear, reliable, and useful in real project settings.
-            </p>
+        <div className="about-copy">
+          <SectionHeading id="about-title" title="About me">
+            {profile.summary}
+          </SectionHeading>
 
-            <div className="principle-list">
-              {workingPrinciples.map((item, index) => (
-                <article className="principle-card" data-reveal="fade-up" key={item}>
-                  <span className="principle-index">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <p>{item}</p>
-                </article>
-              ))}
+          <p className="about-text">
+            I like working across the whole product: interface design, frontend
+            implementation, backend logic, and mobile experiences. What I care about most
+            is building things that are clear, reliable, and useful once real people start
+            using them.
+          </p>
+
+          <ul className="principle-list">
+            {workingPrinciples.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <div className="about-meta">
+            <div>
+              <h3>Education and experience</h3>
+              <ol className="timeline">
+                {timeline.map((item) => (
+                  <li key={item.title}>
+                    <time>{item.date}</time>
+                    <strong>{item.title}</strong>
+                    <span>{item.meta}</span>
+                    <p>{item.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div>
+              <h3>Languages</h3>
+              <dl className="language-list">
+                {languages.map((language) => (
+                  <div key={language.name}>
+                    <dt>{language.name}</dt>
+                    <dd>{language.level}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
-        </article>
-
-        <aside className="section-surface sidebar-card" data-reveal="fade-left">
-          <SectionTitle
-            eyebrow="Contact"
-            title="Direct ways to reach me."
-            description="Available for collaboration, internships, freelance work, and long-term growth opportunities."
-          />
-
-          <div className="contact-list">
-            {contactItems.map((item) => (
-              <a
-                className="contact-link"
-                data-reveal="fade-up"
-                href={item.href}
-                key={item.label}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noreferrer' : undefined}
-              >
-                <span>{item.label}</span>
-                <strong>{item.value}</strong>
-              </a>
-            ))}
-          </div>
-        </aside>
+        </div>
       </div>
     </section>
   )

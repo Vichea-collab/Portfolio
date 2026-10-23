@@ -1,70 +1,63 @@
-import profileImage from '../assets/pic.png'
+import { lazy, Suspense, useRef } from 'react'
+import SceneBoundary from '../components/SceneBoundary'
+import { useInView } from '../hooks/useInView'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
-function HeroSection({ profile, metrics, focusAreas }) {
+const StackScene = lazy(() => import('../components/StackScene'))
+
+function HeroSection({ profile, quickFacts }) {
+  const sectionRef = useRef(null)
+  const inView = useInView(sectionRef)
+  const reducedMotion = usePrefersReducedMotion()
+  const [firstName, ...rest] = profile.name.split(' ')
+
   return (
-    <section className="hero-section" id="home">
-      <div className="section-container hero-section-inner">
-        <div className="hero-copy" data-reveal="fade-up">
-          <div className="hero-intro-card hero-glow-card">
-            <div className="hero-badge-row">
-              <span className="hero-badge">Available for opportunities</span>
-              <span className="hero-badge hero-badge-muted">{profile.location}</span>
-            </div>
+    <section className="hero" id="home" ref={sectionRef} aria-labelledby="hero-title">
+      <div className="hero-scene" aria-hidden="true">
+        <div className="hero-glow" />
+        <SceneBoundary>
+          <Suspense fallback={null}>
+            <StackScene active={inView} still={reducedMotion} />
+          </Suspense>
+        </SceneBoundary>
+      </div>
 
-            <p className="hero-kicker">{profile.role}</p>
-            <h1>Designing and building digital products with clarity, usability, and strong execution.</h1>
-            <p className="hero-summary">{profile.summary}</p>
+      <div className="container hero-content">
+        <p className="hero-status hero-step" style={{ '--step': 0 }}>
+          <span className="status-dot" aria-hidden="true" />
+          {profile.availability}
+        </p>
 
-            <div className="hero-actions">
-              <a className="button-link button-primary" href="#contact">
-                Let&apos;s Connect
-              </a>
-              <a
-                className="button-link button-secondary"
-                href={profile.cvHref}
-                target="_blank"
-                rel="noreferrer"
-              >
-                View CV
-              </a>
-            </div>
-          </div>
+        <h1 className="hero-title" id="hero-title">
+          <span className="hero-step" style={{ '--step': 1 }}>{firstName}</span>
+          <span className="hero-step" style={{ '--step': 2 }}>{rest.join(' ')}</span>
+        </h1>
 
-          <div className="metric-list" data-reveal="fade-up">
-            {metrics.map((metric) => (
-              <article className="metric-card" data-reveal="fade-up" key={metric.label}>
-                <strong>{metric.value}</strong>
-                <span>{metric.label}</span>
-              </article>
-            ))}
-          </div>
+        <p className="hero-lede hero-step" style={{ '--step': 3 }}>
+          {profile.headline}
+        </p>
+
+        <div className="hero-actions hero-step" style={{ '--step': 4 }}>
+          <a className="button button-primary" href="#work">
+            See my work
+          </a>
+          <a className="button button-ghost" href={profile.cvHref} target="_blank" rel="noreferrer">
+            Download CV
+          </a>
         </div>
 
-        <div className="hero-visual" data-reveal="fade-left">
-          <article className="portrait-card hero-float">
-            <div className="portrait-backdrop" aria-hidden="true" />
-            <img
-              className="portrait-image"
-              src={profileImage}
-              alt={`Portrait of ${profile.name}`}
-            />
-            <div className="portrait-badge">
-              <span>{profile.location}</span>
-              <strong>{profile.availability}</strong>
+        <dl className="hero-facts hero-step" style={{ '--step': 5 }}>
+          {quickFacts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
             </div>
-          </article>
-
-          <div className="hero-focus-panel" data-reveal="fade-up">
-            <p className="hero-focus-label">Focus Areas</p>
-            <div className="focus-list" aria-label="Focus areas">
-              {focusAreas.map((item) => (
-                <span className="focus-chip" key={item}>
-                  {item}
-                </span>
-              ))}
-            </div>
+          ))}
+          <div>
+            <dt>based in</dt>
+            <dd>{profile.location.split(',')[0]}</dd>
           </div>
-        </div>
+        </dl>
       </div>
     </section>
   )
