@@ -12,8 +12,8 @@ function ProjectsSection({ projects, kinds }) {
       <div className="container">
         <div className="work-header">
           <SectionHeading id="work-title" title="Selected work">
-            Web, mobile, Java, and game projects. Open any project to see what I built and
-            where to find the code.
+            Company, school, and personal projects across web, mobile, Java, and games. Open
+            any project to see what I built and where to find the code.
           </SectionHeading>
 
           <div className="filter-group" role="group" aria-label="Filter projects by type">

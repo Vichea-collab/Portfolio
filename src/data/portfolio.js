@@ -11,17 +11,17 @@ export const profile = {
   role: 'Full stack developer',
   location: 'Phnom Penh, Cambodia',
   email: 'luchvichea43@gmail.com',
-  headline: 'I design and build web, mobile, and game projects, from Figma to working code.',
+  headline: 'I build full-stack web apps and Telegram Mini Apps, from Figma to working code.',
   summary:
-    'Computer Science student at CADT. I build clear, user-focused products across frontend, backend, and mobile, and I enjoy the whole path from wireframe to shipped feature.',
-  availability: 'Open to internships, freelance projects, and junior software roles.',
+    'Software Engineering student at CADT and frontend developer at CamCyber. I build responsive web apps with Angular and React, connect them to REST APIs and databases, and enjoy the whole path from wireframe to shipped feature.',
+  availability: 'Open to full-stack developer roles, internships, and freelance projects.',
   cvHref: '/Luch_Tithvichea-CV.pdf',
   githubHref: 'https://github.com/Vichea-collab',
 }
 
 export const quickFacts = [
-  { value: '6+', label: 'projects built' },
-  { value: 'MERN', label: 'web stack' },
+  { value: '9', label: 'projects built' },
+  { value: '2', label: 'CamCyber projects' },
   { value: '3', label: 'languages spoken' },
 ]
 
@@ -60,16 +60,42 @@ export const projectKinds = ['All', 'Web', 'Mobile', 'Game', 'Java']
 
 export const projects = [
   {
-    date: 'Oct 2025 – Present',
-    title: 'Sevakam',
-    subtitle: 'Service finder and provider mobile app',
-    kind: 'Mobile',
-    tools: ['Figma', 'Mobile', 'Team project'],
-    repoUrl: 'https://github.com/Vichea-collab/SEVAKAM',
+    date: 'Nov 2026',
+    title: 'Klean Nham',
+    subtitle: 'Khmer–English food search RAG chatbot',
+    kind: 'Web',
+    tools: ['React', 'TypeScript', 'FastAPI', 'ChromaDB', 'Telegram', 'Team project'],
+    repoUrl: 'https://github.com/Vichea-collab/food-search',
     details: [
-      'Designed wireframes and high-fidelity UI flows in Figma.',
-      'Built responsive service seeker and provider screens.',
-      'Worked with teammates to connect frontend flows with backend services.',
+      'Team project: a chatbot that finds places and dishes in Phnom Penh from Khmer or English questions, and answers only from the retrieved results (RAG).',
+      'Hybrid search with BM25 and multilingual embeddings, with Gemini or a local Ollama model writing the answers.',
+      'React and TypeScript frontend with a FastAPI backend, delivered as a website, a Telegram Mini App, and a Telegram bot.',
+      'Dish-photo recognition, 130 automated tests, and Docker deployment.',
+    ],
+  },
+  {
+    date: 'Aug 2026 – Oct 2026',
+    title: 'PMS',
+    subtitle: 'Project management system at CamCyber',
+    kind: 'Web',
+    tools: ['Angular 18', 'Angular Material', 'Tailwind CSS', 'Transloco', 'Telegram Mini App'],
+    details: [
+      'Developed the Telegram Mini App version with mobile layouts, bottom navigation, and keyboard-aware sheets.',
+      'Built dark mode across pages, dialogs, and mobile popups.',
+      'Added English and Khmer language switching with Transloco.',
+      'Worked on a multi-role web app (member, org admin, super admin) in a team codebase.',
+    ],
+  },
+  {
+    date: 'Apr 2026 – Jul 2026',
+    title: 'TMS',
+    subtitle: 'Training management system at CamCyber',
+    kind: 'Web',
+    tools: ['Angular 18', 'TypeScript', 'Tailwind CSS', 'RxJS', 'REST API', 'Figma'],
+    details: [
+      'Built the Admin Training and Trainee modules as a frontend developer intern.',
+      'Developed pages for courses, programs, trainees, and reports, plus the Research, Project, and Startup modules.',
+      'Integrated RESTful APIs and built reusable, responsive components that match the Figma designs.',
     ],
   },
   {
@@ -95,6 +121,19 @@ export const projects = [
       'Built a 3D survival game using Unity.',
       'Implemented player controls, environment interaction, and core mechanics.',
       'Worked directly with 3D assets and gameplay logic.',
+    ],
+  },
+  {
+    date: 'Oct 2025 – Apr 2026',
+    title: 'Sevakam',
+    subtitle: 'Service finder and provider mobile app',
+    kind: 'Mobile',
+    tools: ['Figma', 'Mobile', 'Team project'],
+    repoUrl: 'https://github.com/Vichea-collab/SEVAKAM',
+    details: [
+      'Designed wireframes and high-fidelity UI flows in Figma.',
+      'Built responsive service seeker and provider screens.',
+      'Worked with teammates to connect frontend flows with backend services.',
     ],
   },
   {
@@ -141,15 +180,25 @@ export const projects = [
 export const skillGroups = [
   {
     title: 'Frontend',
-    items: ['React JS', 'HTML', 'CSS', 'JavaScript', 'Responsive UI design'],
+    items: [
+      'Angular',
+      'React JS',
+      'TypeScript',
+      'JavaScript',
+      'HTML',
+      'CSS',
+      'Tailwind CSS',
+      'Responsive UI design',
+      'Dark mode and i18n (EN/KH)',
+    ],
   },
   {
     title: 'Backend',
-    items: ['Node.js', 'Express', 'Java', 'REST API integration'],
+    items: ['Node.js', 'Express', 'Python (FastAPI)', 'Java', 'REST API integration'],
   },
   {
     title: 'Mobile and tools',
-    items: ['Flutter', 'Figma', 'Git', 'GitHub'],
+    items: ['Telegram Mini App', 'Flutter', 'Figma', 'Git', 'GitHub', 'GitLab CI/CD', 'Docker'],
   },
   {
     title: 'Databases',
@@ -160,6 +209,13 @@ export const skillGroups = [
 export const strengths = ['Teamwork', 'Problem-solving', 'Communication', 'Adaptability', 'Time management']
 
 export const timeline = [
+  {
+    date: 'Apr 2026 – Oct 2026',
+    title: 'Frontend developer',
+    meta: 'CamCyber',
+    description:
+      'Frontend intern on the Training Management System, then built the Telegram Mini App, dark mode, and Khmer/English support for the Project Management System.',
+  },
   {
     date: '2024 – Present',
     title: "Bachelor's degree in Computer Science",
