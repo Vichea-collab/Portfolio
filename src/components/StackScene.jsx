@@ -58,11 +58,24 @@ function Slab({ edgeColor, anchorRef, children }) {
   )
 }
 
-function Block({ size, position, color, glow = 0 }) {
+// `pulse` makes a block's glow breathe: { speed, phase, min, max }.
+function Block({ size, position, color, glow = 0, pulse }) {
+  const materialRef = useRef(null)
+
+  useFrame(({ clock }) => {
+    if (!pulse || !materialRef.current) {
+      return
+    }
+
+    const wave = 0.5 + 0.5 * Math.sin(clock.getElapsedTime() * pulse.speed + pulse.phase)
+    materialRef.current.emissiveIntensity = pulse.min + (pulse.max - pulse.min) * wave
+  })
+
   return (
     <mesh position={[position[0], size[1] / 2 + 0.005, position[1]]}>
       <boxGeometry args={size} />
       <meshStandardMaterial
+        ref={materialRef}
         color={color}
         emissive={color}
         emissiveIntensity={glow}
@@ -85,11 +98,61 @@ function InterfaceLayer() {
       ))}
       <Block size={[0.5, 0.02, 1.25]} position={[-0.95, 0.08]} color={colors.panel} />
       <Block size={[1.75, 0.03, 0.42]} position={[0.32, -0.37]} color={colors.panelLight} />
-      {[-0.26, 0.32, 0.9].map((x) => (
-        <Block key={x} size={[0.5, 0.04, 0.46]} position={[x, 0.24]} color={colors.panel} />
+      {[-0.26, 0.32, 0.9].map((x, index) => (
+        <Block
+          key={x}
+          size={[0.5, 0.04, 0.46]}
+          position={[x, 0.24]}
+          color={colors.panelLight}
+          pulse={{ speed: 2.2, phase: index * 1.3, min: 0, max: 0.75 }}
+        />
       ))}
-      <Block size={[0.56, 0.05, 0.14]} position={[0.03, 0.68]} color={colors.interface} glow={0.9} />
+      <Block
+        size={[0.56, 0.05, 0.14]}
+        position={[0.03, 0.68]}
+        color={colors.interface}
+        pulse={{ speed: 3, phase: 0, min: 0.5, max: 1.6 }}
+      />
     </>
+  )
+}
+
+// The API chip spins slowly with its pins while its glow pulses.
+function Chip() {
+  const groupRef = useRef(null)
+  const materialRef = useRef(null)
+
+  useFrame(({ clock }) => {
+    const time = clock.getElapsedTime()
+
+    if (groupRef.current) {
+      groupRef.current.rotation.y = time * 0.55
+    }
+
+    if (materialRef.current) {
+      materialRef.current.emissiveIntensity = 0.5 + 0.35 * Math.sin(time * 2.4)
+    }
+  })
+
+  return (
+    <group ref={groupRef}>
+      <mesh position={[0, 0.08, 0]}>
+        <boxGeometry args={[0.62, 0.16, 0.62]} />
+        <meshStandardMaterial
+          ref={materialRef}
+          color="#2a2410"
+          emissive={colors.api}
+          emissiveIntensity={0.35}
+          roughness={0.3}
+          metalness={0.7}
+        />
+        <Edges color={colors.api} />
+      </mesh>
+      {[-0.2, 0, 0.2].flatMap((offset) => [
+        <Block key={`n${offset}`} size={[0.05, 0.02, 0.1]} position={[offset, -0.38]} color={colors.api} glow={0.5} />,
+        <Block key={`s${offset}`} size={[0.05, 0.02, 0.1]} position={[offset, 0.38]} color={colors.api} glow={0.5} />,
+      ])}
+    </group>
   )
 }
 
@@ -105,7 +168,7 @@ function ApiLayer() {
 
   return (
     <>
-      {nodes.map(([x, z]) => (
+      {nodes.map(([x, z], index) => (
         <group key={`${x}-${z}`}>
           <Line
             points={[
@@ -118,25 +181,43 @@ function ApiLayer() {
             transparent
             opacity={0.65}
           />
-          <Block size={[0.24, 0.07, 0.24]} position={[x, z]} color={colors.panelLight} glow={0.15} />
+          <Block
+            size={[0.24, 0.07, 0.24]}
+            position={[x, z]}
+            color={colors.panelLight}
+            pulse={{ speed: 2.4, phase: index * 1.05, min: 0.1, max: 1 }}
+          />
         </group>
       ))}
-      <mesh position={[0, 0.08, 0]}>
-        <boxGeometry args={[0.62, 0.16, 0.62]} />
-        <meshStandardMaterial
-          color="#2a2410"
-          emissive={colors.api}
-          emissiveIntensity={0.35}
-          roughness={0.3}
-          metalness={0.7}
-        />
-        <Edges color={colors.api} />
-      </mesh>
-      {[-0.2, 0, 0.2].flatMap((offset) => [
-        <Block key={`n${offset}`} size={[0.05, 0.02, 0.1]} position={[offset, -0.38]} color={colors.api} glow={0.5} />,
-        <Block key={`s${offset}`} size={[0.05, 0.02, 0.1]} position={[offset, 0.38]} color={colors.api} glow={0.5} />,
-      ])}
+      <Chip />
     </>
+  )
+}
+
+// One disc of the database cylinder; the glow ripples up through the stack like a write.
+function Disc({ level }) {
+  const materialRef = useRef(null)
+
+  useFrame(({ clock }) => {
+    if (materialRef.current) {
+      const wave = 0.5 + 0.5 * Math.sin(clock.getElapsedTime() * 2 - level * 0.9)
+      materialRef.current.emissiveIntensity = 0.15 + 0.85 * wave
+    }
+  })
+
+  return (
+    <mesh position={[0, 0.09 + level * 0.17, 0]}>
+      <cylinderGeometry args={[0.36, 0.36, 0.13, 40]} />
+      <meshStandardMaterial
+        ref={materialRef}
+        color={colors.panelLight}
+        emissive={colors.data}
+        emissiveIntensity={0.18}
+        roughness={0.35}
+        metalness={0.4}
+      />
+      <Edges color={colors.data} threshold={20} />
+    </mesh>
   )
 }
 
@@ -144,17 +225,7 @@ function DataLayer() {
   return (
     <>
       {[0, 1, 2].map((level) => (
-        <mesh key={level} position={[0, 0.09 + level * 0.17, 0]}>
-          <cylinderGeometry args={[0.36, 0.36, 0.13, 40]} />
-          <meshStandardMaterial
-            color={colors.panelLight}
-            emissive={colors.data}
-            emissiveIntensity={0.18 + level * 0.08}
-            roughness={0.35}
-            metalness={0.4}
-          />
-          <Edges color={colors.data} threshold={20} />
-        </mesh>
+        <Disc key={level} level={level} />
       ))}
       {[-1, 1].map((side) =>
         [0, 1, 2, 3].map((row) => (
@@ -163,7 +234,7 @@ function DataLayer() {
             size={[0.62, 0.025, 0.13]}
             position={[side * 0.92, -0.45 + row * 0.3]}
             color={row === 0 ? colors.data : colors.panel}
-            glow={row === 0 ? 0.5 : 0}
+            pulse={{ speed: 2.6, phase: row * 0.9 + (side > 0 ? 1.5 : 0), min: 0, max: 0.8 }}
           />
         )),
       )}
@@ -172,13 +243,13 @@ function DataLayer() {
 }
 
 // Thin rods between layers with packets running along them: requests go down, responses come up.
-function Traffic({ gapRef, still }) {
+function Traffic({ gapRef }) {
   const rodRefs = useRef([])
   const packetRefs = useRef([])
 
   useFrame(({ clock }) => {
     const gap = gapRef.current
-    const time = still ? 0.8 : clock.getElapsedTime()
+    const time = clock.getElapsedTime()
     const span = gap - SLAB.height
 
     connectors.forEach((connector, index) => {
@@ -194,7 +265,7 @@ function Traffic({ gapRef, still }) {
         }
 
         if (packet) {
-          const progress = (time * 0.45 + connector.offset + levelIndex * 0.5) % 1
+          const progress = (time * 0.75 + connector.offset + levelIndex * 0.5) % 1
           const travel = connector.direction > 0 ? progress : 1 - progress
           packet.position.y = centerY - span / 2 + travel * span
           packet.visible = span > 0.2
@@ -223,7 +294,7 @@ function Traffic({ gapRef, still }) {
               packetRefs.current[key] = node
             }}
           >
-            <sphereGeometry args={[0.045, 16, 16]} />
+            <sphereGeometry args={[0.055, 16, 16]} />
             <meshBasicMaterial color={packetColor} toneMapped={false} />
           </mesh>
         </group>
@@ -232,12 +303,12 @@ function Traffic({ gapRef, still }) {
   )
 }
 
-function Stack({ pointer, still, labelRefs }) {
+function Stack({ pointer, labelRefs }) {
   const rootRef = useRef(null)
   const topRef = useRef(null)
   const bottomRef = useRef(null)
   const anchorRefs = useRef([])
-  const gapRef = useRef(still ? FULL_GAP : START_GAP)
+  const gapRef = useRef(START_GAP)
   const { camera, size, viewport } = useThree()
   const wide = size.width >= 768
 
@@ -249,18 +320,25 @@ function Stack({ pointer, still, labelRefs }) {
     }
 
     const time = clock.getElapsedTime()
-    const unfold = still ? 1 : easeOutCubic(Math.min(Math.max((time - 0.4) / 1.6, 0), 1))
-    gapRef.current = START_GAP + (FULL_GAP - START_GAP) * unfold
+    const unfold = easeOutCubic(Math.min(Math.max((time - 0.4) / 1.6, 0), 1))
+    // Once unfolded, the layers keep breathing apart and together.
+    const breathe = Math.sin(time * 1.1) * 0.08 * unfold
+    gapRef.current = START_GAP + (FULL_GAP - START_GAP) * unfold + breathe
     topRef.current.position.y = gapRef.current
     bottomRef.current.position.y = -gapRef.current
 
     const targetX = wide ? viewport.width * 0.25 : 0
     root.position.x = THREE.MathUtils.damp(root.position.x, targetX, 4, delta)
 
-    const sway = still ? 0 : Math.sin(time * 0.35) * 0.12
-    root.position.y = still ? 0 : Math.sin(time * 0.8) * 0.05
+    const sway = Math.sin(time * 0.5) * 0.4
+    root.position.y = Math.sin(time * 0.8) * 0.06
     root.rotation.y = THREE.MathUtils.damp(root.rotation.y, -0.6 + sway + pointer.current.x * 0.3, 3, delta)
-    root.rotation.x = THREE.MathUtils.damp(root.rotation.x, 0.08 + pointer.current.y * 0.12, 3, delta)
+    root.rotation.x = THREE.MathUtils.damp(
+      root.rotation.x,
+      0.08 + Math.sin(time * 0.7) * 0.04 + pointer.current.y * 0.12,
+      3,
+      delta,
+    )
 
     // Pin each DOM label to its layer's front-left corner on screen.
     root.updateMatrixWorld()
@@ -298,12 +376,12 @@ function Stack({ pointer, still, labelRefs }) {
           <DataLayer />
         </Slab>
       </group>
-      <Traffic gapRef={gapRef} still={still} />
+      <Traffic gapRef={gapRef} />
     </group>
   )
 }
 
-function StackScene({ active = true, still = false }) {
+function StackScene({ active = true }) {
   const pointer = useRef({ x: 0, y: 0 })
   const labelRefs = useRef([])
 
@@ -322,7 +400,7 @@ function StackScene({ active = true, still = false }) {
       <Canvas
         camera={{ position: [0, 2.1, 6.4], fov: 40 }}
         dpr={[1, 1.75]}
-        frameloop={active && !still ? 'always' : 'demand'}
+        frameloop={active ? 'always' : 'demand'}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         onCreated={({ camera }) => camera.lookAt(0, -0.1, 0)}
       >
@@ -331,14 +409,14 @@ function StackScene({ active = true, still = false }) {
         <pointLight position={[-3, 1, 2]} intensity={10} color={colors.interface} />
         <pointLight position={[3, -1.5, 1]} intensity={8} color={colors.data} />
 
-        <Stack pointer={pointer} still={still} labelRefs={labelRefs} />
+        <Stack pointer={pointer} labelRefs={labelRefs} />
 
         <Sparkles
           count={45}
           scale={[10, 5, 4]}
           position={[0, 0.5, -1]}
           size={2}
-          speed={still ? 0 : 0.25}
+          speed={0.6}
           opacity={0.6}
           color={colors.data}
         />

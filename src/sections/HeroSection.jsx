@@ -1,14 +1,12 @@
 import { lazy, Suspense, useRef } from 'react'
 import SceneBoundary from '../components/SceneBoundary'
 import { useInView } from '../hooks/useInView'
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 const StackScene = lazy(() => import('../components/StackScene'))
 
 function HeroSection({ profile, quickFacts }) {
   const sectionRef = useRef(null)
   const inView = useInView(sectionRef)
-  const reducedMotion = usePrefersReducedMotion()
   const [firstName, ...rest] = profile.name.split(' ')
 
   return (
@@ -17,7 +15,7 @@ function HeroSection({ profile, quickFacts }) {
         <div className="hero-glow" />
         <SceneBoundary>
           <Suspense fallback={null}>
-            <StackScene active={inView} still={reducedMotion} />
+            <StackScene active={inView} />
           </Suspense>
         </SceneBoundary>
       </div>
