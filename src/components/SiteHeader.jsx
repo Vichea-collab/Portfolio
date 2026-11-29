@@ -33,11 +33,7 @@ function SiteHeader({ name, email, links, activeHref }) {
     <header className={`site-header${scrolled || menuOpen ? ' is-solid' : ''}`}>
       <div className="site-header-inner">
         <a className="brand" href="#home" onClick={closeMenu}>
-          <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M11 9 4 16l7 7" />
-            <path d="M21 9l7 7-7 7" />
-            <path d="M18 7l-4 18" />
-          </svg>
+          <img className="brand-mark" src="/lt-mark.svg" alt="" width="28" height="28" />
           <span>{name}</span>
         </a>
 
