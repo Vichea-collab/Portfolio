@@ -13,7 +13,7 @@ function ProjectsSection({ projects, kinds }) {
         <div className="work-header">
           <SectionHeading id="work-title" title="Selected work">
             Company, school, and personal projects across web, mobile, Java, and games. Open
-            any project to see what I built and where to find the code.
+            any project for details and links to live sites or source code where available.
           </SectionHeading>
 
           <div className="filter-group" role="group" aria-label="Filter projects by type">
@@ -71,10 +71,19 @@ function ProjectsSection({ projects, kinds }) {
                       ))}
                     </ul>
 
-                    {project.repoUrl ? (
-                      <a className="text-link" href={project.repoUrl} target="_blank" rel="noreferrer">
-                        View code on GitHub
-                      </a>
+                    {project.siteUrl || project.repoUrl ? (
+                      <div className="project-links">
+                        {project.siteUrl ? (
+                          <a className="text-link" href={project.siteUrl} target="_blank" rel="noreferrer">
+                            Open live website
+                          </a>
+                        ) : null}
+                        {project.repoUrl ? (
+                          <a className="text-link" href={project.repoUrl} target="_blank" rel="noreferrer">
+                            View code on GitHub
+                          </a>
+                        ) : null}
+                      </div>
                     ) : null}
                   </div>
                 </div>

@@ -13,17 +13,11 @@ export const profile = {
   email: 'luchvichea43@gmail.com',
   headline: 'I build full-stack web apps and Telegram Mini Apps, from Figma to working code.',
   summary:
-    'Software Engineering student at CADT and frontend developer at CamCyber. I build responsive web apps with Angular and React, connect them to REST APIs and databases, and enjoy the whole path from wireframe to shipped feature.',
+    'Software Engineering student at CADT with frontend development experience at CamCyber. I build full-stack web apps with Angular, React, and Node.js, from responsive interfaces to REST APIs and databases.',
   availability: 'Open to full-stack developer roles, internships, and freelance projects.',
   cvHref: '/Luch_Tithvichea-CV.pdf',
   githubHref: 'https://github.com/Vichea-collab',
 }
-
-export const quickFacts = [
-  { value: '9', label: 'projects built' },
-  { value: '2', label: 'CamCyber projects' },
-  { value: '3', label: 'languages spoken' },
-]
 
 export const workingPrinciples = [
   'Interfaces that stay clear on both desktop and mobile.',
@@ -59,6 +53,20 @@ export const contactItems = [
 export const projectKinds = ['All', 'Web', 'Mobile', 'Game', 'Java']
 
 export const projects = [
+  {
+    date: 'Nov 2026',
+    title: 'Cambo Keyboard Supply',
+    subtitle: 'Full-stack e-commerce store for mechanical keyboards and accessories',
+    kind: 'Web',
+    tools: ['React', 'TypeScript', 'Express', 'PostgreSQL', 'Redis', 'Docker'],
+    siteUrl: 'https://cambokbsupply.luchtithvichea.com',
+    repoUrl: 'https://github.com/Vichea-collab/CamboKB',
+    details: [
+      'Built a mobile-first storefront and an admin dashboard for managing products, orders, promotions, and sales reports.',
+      'Integrated passwordless Telegram sign-in, order notifications, and KHQR payments through Bakong.',
+      'Separated the storefront, API, image processing, reporting, and notifications into five services, deployed with Docker on DigitalOcean behind Cloudflare.',
+    ],
+  },
   {
     date: 'Nov 2026',
     title: 'Klean Nham',
@@ -202,7 +210,7 @@ export const skillGroups = [
   },
   {
     title: 'Databases',
-    items: ['MySQL', 'MongoDB'],
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'],
   },
 ]
 
@@ -235,4 +243,10 @@ export const languages = [
   { name: 'Khmer', level: 'Native' },
   { name: 'English', level: 'Intermediate' },
   { name: 'Chinese', level: 'Intermediate' },
+]
+
+export const quickFacts = [
+  { value: projects.length, label: 'projects built' },
+  { value: '2', label: 'CamCyber projects' },
+  { value: languages.length, label: 'languages spoken' },
 ]
